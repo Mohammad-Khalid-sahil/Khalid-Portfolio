@@ -22,11 +22,11 @@ export default function PageHero({ eyebrow, title, description, id }) {
               {eyebrow}
             </p>
           )}
-          <h1 className="mt-5 font-[var(--font-display)] text-3xl font-bold leading-tight tracking-tight text-[var(--color-text-primary)] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+          <h1 dir="auto" className="mt-5 font-[var(--font-display)] text-balance text-3xl font-bold leading-[1.35] tracking-tight text-[var(--color-text-primary)] sm:text-4xl md:text-5xl lg:text-[3.5rem]">
             {title}
           </h1>
           <span aria-hidden="true" className="mx-auto mt-5 block h-1 w-14 rounded-full bg-[var(--color-primary)] shadow-[0_0_18px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]" />
-          {description && <p className="mx-auto mt-5 max-w-2xl text-pretty text-sm leading-7 text-[var(--color-text-muted)] sm:text-base sm:leading-8">{description}</p>}
+          {description && <p dir="auto" className="mx-auto mt-5 max-w-2xl text-pretty text-sm leading-7 text-[var(--color-text-muted)] sm:text-base sm:leading-8">{description}</p>}
         </motion.div>
       </div>
     </section>
