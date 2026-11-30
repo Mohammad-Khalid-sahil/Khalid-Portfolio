@@ -85,7 +85,7 @@ export default function AboutPreview() {
               <SpotlightCard className="h-full p-7 sm:p-9">
                 <CardLabel icon={FiMessageCircle}>{t("pages.about.introduction")}</CardLabel>
                 {profile?.specialization && (
-                  <h3 className="ds-display mt-6 text-balance text-2xl font-semibold text-[var(--color-text-primary)] sm:text-3xl">{profile.specialization}</h3>
+                  <h3 dir="auto" className="ds-display mt-6 max-w-full break-words text-balance text-xl font-semibold leading-snug text-[var(--color-text-primary)] sm:text-2xl">{profile.specialization}</h3>
                 )}
                 <div className="mt-5 space-y-4 text-pretty text-base leading-8 text-[var(--color-text-muted)]">
                   {profile?.bio ? <p>{profile.bio}</p> : <p>{t("phase4.misc.summaryEmpty")}</p>}
