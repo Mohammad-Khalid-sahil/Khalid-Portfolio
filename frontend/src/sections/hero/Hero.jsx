@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { DEFAULT_RESUME_URL } from "@/config/profileAssets";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { FiArrowRight, FiDownload, FiMapPin, FiMail } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { useProfile } from "@/hooks/queries/useProfile";
@@ -24,11 +25,12 @@ const CHIP_POSITIONS = [
 export default function Hero() {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
+  const sectionRef = useRef(null);
   const { data: profile, isLoading, isError, refetch } = useProfile();
   const { data: skills = [] } = useSkills();
   const displayName = cleanBrandName(profile?.name);
   const greetingText = t("hero.intro", { name: displayName });
-  const greeting = (displayName ? greetingText.split(displayName)[0] : greetingText).replace(/[-–—]\s*$/, "").trim();
+  const greeting = (displayName ? greetingText.split(displayName)[0] : greetingText).replace(/[-â€“â€”]\s*$/, "").trim();
   const nameParts = displayName.split(/\s+/).filter(Boolean);
   const leadName = nameParts.length > 1 ? nameParts.slice(0, -1).join(" ") : displayName;
   const tailName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : "";
@@ -41,6 +43,9 @@ export default function Hero() {
   const spotlight = useMotionTemplate`radial-gradient(38rem circle at ${mx}% ${my}%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 60%)`;
   const tiltX = useSpring(useTransform(my, [0, 100], [4, -4]), { stiffness: 120, damping: 20 });
   const tiltY = useSpring(useTransform(mx, [0, 100], [-5, 5]), { stiffness: 120, damping: 20 });
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2]);
 
   function handlePointerMove(event) {
     if (reduce || event.pointerType !== "mouse") return;
@@ -50,19 +55,26 @@ export default function Hero() {
   }
 
   const reveal = (delay = 0, distance = 22) => ({
-    initial: reduce ? false : { opacity: 0, y: distance },
-    animate: { opacity: 1, y: 0 },
+    initial: reduce ? false : { opacity: 0, y: distance, filter: "blur(10px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
     transition: { duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay, ease: EASE },
   });
 
   return (
     <section
       id="home"
+      ref={sectionRef}
       onPointerMove={handlePointerMove}
       className="home-hero relative isolate overflow-hidden pb-12 pt-10 md:pb-16 md:pt-16 lg:min-h-[calc(100svh-84px)]"
     >
       {/* Background composition */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <img
+          src={DEFAULT_PROFILE_IMAGE}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.13] [mask-image:linear-gradient(to_bottom,black_5%,transparent_88%)] sm:object-[center_24%] lg:inset-y-0 lg:start-[38%] lg:w-[62%] lg:object-[center_22%] lg:opacity-[0.2]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-background)]/45 via-[var(--color-background)]/70 to-[var(--color-background)]" />
         <div className="ds-grid ds-grid-fade absolute inset-0 opacity-80" />
         <motion.div className="absolute inset-0" style={{ background: spotlight }} />
         <div className="hero-ambient-orb hero-ambient-orb--primary absolute -top-40 start-[8%] h-[28rem] w-[28rem] rounded-full bg-[var(--color-primary)]/15 blur-[120px]" />
@@ -82,7 +94,7 @@ export default function Hero() {
 
       <div className="container-page relative grid w-full min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 xl:gap-20">
         {/* Copy column */}
-        <motion.div className="relative min-w-0 text-center lg:text-start">
+        <motion.div style={{ opacity: copyOpacity }} className="relative min-w-0 text-center lg:text-start">
           <motion.div {...reveal(0.05)} className="flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
             {profile?.availability && (
               <span className="ds-glass inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
@@ -105,7 +117,7 @@ export default function Hero() {
             {isLoading ? (
               <span className="relative z-10 mx-auto block h-24 max-w-xl animate-pulse rounded-2xl bg-[var(--color-card)] lg:mx-0" />
             ) : displayName ? (
-              <motion.span {...reveal(0.25, 30)} className="relative isolate z-10 block break-words">
+              <motion.span {...reveal(0.25, 30)} dir="ltr" className="relative isolate z-10 block break-words [unicode-bidi:isolate]">
                 <span aria-hidden="true" className="hero-name-aura pointer-events-none absolute inset-x-[-8%] inset-y-[8%] z-0" />
                 <span className="relative z-10">
                   {leadName}
@@ -119,14 +131,14 @@ export default function Hero() {
           </h1>
 
           {profile?.title && (
-            <motion.p {...reveal(0.38)} className="mt-5 flex flex-wrap items-center justify-center gap-3 font-[var(--font-display)] text-[clamp(1.2rem,2.3vw,1.8rem)] font-semibold leading-tight tracking-tight lg:justify-start">
+            <motion.p {...reveal(0.38)} dir="ltr" className="mt-5 flex flex-wrap items-center justify-center gap-3 font-[var(--font-display)] text-[clamp(1.2rem,2.3vw,1.8rem)] font-semibold leading-tight tracking-tight [unicode-bidi:isolate] lg:justify-start">
               <span aria-hidden="true" className="hidden h-px w-10 bg-gradient-to-r from-[var(--color-primary)] to-transparent sm:block rtl:bg-gradient-to-l" />
               <span className="ds-gradient-text">{profile.title}</span>
             </motion.p>
           )}
 
           {profile?.tagline && (
-            <motion.p {...reveal(0.48)} className="mx-auto mt-6 max-w-xl text-pretty text-base leading-8 text-[var(--color-text-muted)] sm:text-lg lg:mx-0">
+            <motion.p {...reveal(0.48)} dir="ltr" className="mx-auto mt-6 max-w-xl text-pretty text-base leading-8 text-[var(--color-text-muted)] [unicode-bidi:isolate] sm:text-lg lg:mx-0">
               {profile.tagline}
             </motion.p>
           )}
@@ -155,6 +167,7 @@ export default function Hero() {
 
         {/* Visual column: terminal + profile card + floating stack chips */}
         <motion.div
+          style={{ y: visualY }}
           initial={reduce ? false : { opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : 0.3, ease: EASE }}
