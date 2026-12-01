@@ -72,9 +72,9 @@ export default function Hero() {
         <img
           src={DEFAULT_PROFILE_IMAGE}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.3] [mask-image:linear-gradient(to_bottom,black_8%,black_72%,transparent_98%)] sm:object-[center_24%] sm:opacity-[0.35] lg:inset-0 lg:start-0 lg:w-full lg:object-[center_3%] lg:opacity-[0.12] lg:blur-[12px] lg:scale-105 lg:[mask-image:linear-gradient(to_bottom,black_0%,black_82%,transparent_100%)]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.3] [mask-image:linear-gradient(to_bottom,black_8%,black_72%,transparent_98%)] sm:object-[center_24%] sm:opacity-[0.35] lg:opacity-0"
         />
-        <img src={DEFAULT_PROFILE_IMAGE} alt="" className="absolute inset-0 hidden h-full w-full object-contain object-center opacity-0 lg:block lg:opacity-[0.3] lg:[mask-image:radial-gradient(ellipse_at_center,black_10%,black_46%,transparent_78%)]" />
+        <img src={DEFAULT_PROFILE_IMAGE} alt="" className="absolute inset-x-0 top-[8%] hidden h-[84%] w-full object-contain object-center opacity-0 lg:block lg:opacity-[0.22] lg:[mask-image:radial-gradient(ellipse_at_center,black_8%,black_42%,transparent_76%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-background)]/25 via-[var(--color-background)]/42 to-[var(--color-background)]/82 lg:from-[var(--color-background)]/26 lg:via-[var(--color-background)]/45 lg:to-[var(--color-background)]/78" />
         <div className="ds-grid ds-grid-fade absolute inset-0 opacity-80" />
         <motion.div className="absolute inset-0" style={{ background: spotlight }} />
