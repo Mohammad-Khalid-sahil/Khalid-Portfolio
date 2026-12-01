@@ -1752,3 +1752,18 @@ html[dir="rtl"] .ds-ai-launcher { padding: 0.45rem 0.45rem 0.45rem 1rem; }
 
   .ds-project:hover .ds-project__media img { transform: none; }
 }
+
+
+@media (min-width: 1024px) {
+  .hero-profile-card {
+    background: color-mix(in srgb, var(--color-card) 76%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .hero-terminal .ds-window {
+    background: color-mix(in srgb, var(--color-card) 68%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
