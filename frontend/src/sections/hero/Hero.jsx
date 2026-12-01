@@ -72,9 +72,9 @@ export default function Hero() {
         <img
           src={DEFAULT_PROFILE_IMAGE}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.13] [mask-image:linear-gradient(to_bottom,black_5%,transparent_88%)] sm:object-[center_24%] lg:inset-y-0 lg:start-[38%] lg:w-[62%] lg:object-[center_22%] lg:opacity-[0.2]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.3] [mask-image:linear-gradient(to_bottom,black_8%,black_72%,transparent_98%)] sm:object-[center_24%] sm:opacity-[0.35] lg:inset-y-0 lg:start-[38%] lg:w-[62%] lg:object-[center_22%] lg:opacity-[0.46] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-background)]/45 via-[var(--color-background)]/70 to-[var(--color-background)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-background)]/25 via-[var(--color-background)]/42 to-[var(--color-background)]/82 lg:bg-gradient-to-r lg:from-[var(--color-background)] lg:via-[var(--color-background)]/72 lg:to-[var(--color-background)]/28" />
         <div className="ds-grid ds-grid-fade absolute inset-0 opacity-80" />
         <motion.div className="absolute inset-0" style={{ background: spotlight }} />
         <div className="hero-ambient-orb hero-ambient-orb--primary absolute -top-40 start-[8%] h-[28rem] w-[28rem] rounded-full bg-[var(--color-primary)]/15 blur-[120px]" />
