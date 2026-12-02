@@ -7,7 +7,7 @@ import { useProfile } from "@/hooks/queries/useProfile";
 import { useSkills } from "@/hooks/queries/useSkills";
 import ProfilePhoto from "@/components/common/ProfilePhoto";
 import { DEFAULT_PROFILE_IMAGE } from "@/config/profileAssets";
-import heroBackgroundImage from "@/assets/MyProfileImage/ChatGPT Image Oct 6, 2026, 09_47_16 AM.png?url";
+import heroBackgroundImage from "@/assets/MyProfileImage/hero-workspace-photo.svg?url";
 import SocialLinks from "@/components/common/SocialLinks";
 import { PROFILE_SOCIAL_KEYS } from "@/config/socialLinks";
 import Button from "@/components/ui/Button";
