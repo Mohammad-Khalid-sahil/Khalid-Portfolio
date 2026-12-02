@@ -7,6 +7,7 @@ import { useProfile } from "@/hooks/queries/useProfile";
 import { useSkills } from "@/hooks/queries/useSkills";
 import ProfilePhoto from "@/components/common/ProfilePhoto";
 import { DEFAULT_PROFILE_IMAGE } from "@/config/profileAssets";
+import heroBackgroundImage from "@/assets/MyProfileImage/hero-workspace-photo.svg?url";
 import SocialLinks from "@/components/common/SocialLinks";
 import { PROFILE_SOCIAL_KEYS } from "@/config/socialLinks";
 import Button from "@/components/ui/Button";
@@ -74,7 +75,7 @@ export default function Hero() {
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-[center_28%] opacity-[0.3] [mask-image:linear-gradient(to_bottom,black_8%,black_72%,transparent_98%)] sm:object-[center_24%] sm:opacity-[0.35] lg:opacity-0"
         />
-        <img src={DEFAULT_PROFILE_IMAGE} alt="" className="absolute inset-x-0 top-[14%] hidden h-[58%] w-full object-contain object-center opacity-0 lg:block lg:opacity-[0.24] lg:[mask-image:radial-gradient(ellipse_at_center,black_8%,black_40%,transparent_74%)]" />
+        <img src={heroBackgroundImage} alt="" className="absolute inset-x-0 top-[8%] hidden h-[84%] w-full object-contain object-center opacity-0 lg:block lg:opacity-[0.24] lg:[mask-image:radial-gradient(ellipse_at_center,black_8%,black_42%,transparent_78%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-background)]/25 via-[var(--color-background)]/42 to-[var(--color-background)]/82 lg:from-[var(--color-background)]/26 lg:via-[var(--color-background)]/45 lg:to-[var(--color-background)]/78" />
         <div className="ds-grid ds-grid-fade absolute inset-0 opacity-80" />
         <motion.div className="absolute inset-0" style={{ background: spotlight }} />
